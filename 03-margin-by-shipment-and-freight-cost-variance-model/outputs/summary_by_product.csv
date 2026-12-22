@@ -1,0 +1,6 @@
+product,shipments,realised_revenue_inr_lakh,actual_margin_inr_lakh,actual_margin_pct,planned_margin_pct,avg_freight_variance_pct_of_quote,share_below_hurdle_pct
+Agri products,56.0,3264.3,344.5,10.55,11.11,10.4,28.6
+Textiles,45.0,2719.9,365.0,13.42,15.64,14.7,20.0
+Auto components,58.0,2944.2,551.4,18.73,20.37,7.1,5.2
+Engineering goods,48.0,2242.5,494.9,22.07,23.44,11.7,4.2
+Pharma,53.0,2666.2,732.8,27.49,28.94,9.9,0.0

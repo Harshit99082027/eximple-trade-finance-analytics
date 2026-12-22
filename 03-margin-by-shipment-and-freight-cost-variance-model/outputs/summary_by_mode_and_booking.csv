@@ -1,0 +1,5 @@
+mode,booking_type,shipments,freight_variance_pct_of_quote,actual_margin_pct,share_below_hurdle_pct
+Air,Spot,16.0,22.2,7.64,50.0
+Sea,Spot,89.0,16.0,20.12,7.9
+Air,Contract,28.0,15.4,9.28,39.3
+Sea,Contract,127.0,2.2,19.76,3.1

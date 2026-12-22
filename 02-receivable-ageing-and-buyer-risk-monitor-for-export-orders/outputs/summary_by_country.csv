@@ -1,0 +1,8 @@
+country,outstanding_invoices,outstanding_inr_lakh,overdue_inr_lakh,over_90_inr_lakh,overdue_share_pct
+Germany,23.0,898.3,561.4,78.2,62.5
+USA,11.0,434.5,211.1,19.9,48.6
+UK,9.0,308.5,114.1,0.0,37.0
+Singapore,6.0,160.4,99.8,15.1,62.2
+Bangladesh,2.0,43.7,29.2,0.0,66.8
+Kenya,2.0,52.6,0.0,0.0,0.0
+UAE,1.0,19.7,0.0,0.0,0.0

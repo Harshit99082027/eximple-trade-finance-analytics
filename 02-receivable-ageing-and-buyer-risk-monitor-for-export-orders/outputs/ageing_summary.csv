@@ -1,0 +1,6 @@
+ageing_bucket,invoices,outstanding_inr_lakh,share_of_outstanding_pct,provision_rate_pct,provision_inr_lakh
+Current (not due),25,902.0,47.0,0.5,4.51
+1 to 30 days overdue,14,616.2,32.1,2.0,12.32
+31 to 60 days overdue,6,207.3,10.8,5.0,10.36
+61 to 90 days overdue,4,78.9,4.1,12.0,9.47
+Over 90 days overdue,5,113.3,5.9,30.0,33.98

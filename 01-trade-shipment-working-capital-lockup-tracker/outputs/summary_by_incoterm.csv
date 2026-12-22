@@ -1,0 +1,5 @@
+incoterm,shipments,invoice_value_inr_lakh,value_weighted_lockup_days,value_weighted_doc_plus_customs_days
+FOB,100.0,5155.0,113.4,8.4
+CIF,76.0,3679.5,112.0,10.2
+EXW,25.0,1418.2,109.8,7.1
+DDP,39.0,1713.9,108.2,12.1
