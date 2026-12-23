@@ -58,6 +58,13 @@ hygiene for any platform sitting between exporters, buyers and financiers.
   terms, part advance or a hold on new open-credit shipments. Three buyers
   are already above 100% of credit limit utilisation, which means the limit
   is being treated as information rather than a control.
+- Watchlist exposure (simulated): acting on the 7 watchlist buyers targets
+  INR 9.21 crore of overdue value, 90.7% of all overdue, within
+  INR 11.42 crore outstanding, including INR 113.2 lakh over 90 days
+  overdue and INR 65.4 lakh of the illustrative provision, 92.5% of the
+  total provision. Holds, shortened terms and escalated collection on
+  these named buyers are therefore the highest-value action on this
+  simulated book.
 - Germany carries the largest overdue amount at INR 561.4 lakh, 62.5% of
   its outstanding, but the buyer table shows two German buyers drive most
   of it. Country is a reporting cut. The action sits with specific buyers.

@@ -248,6 +248,20 @@ def main() -> None:
                           if total_overdue else 0)
     watchlist = buyer_monitor[buyer_monitor["buyer_risk_score_0_to_100"] >= 40]
     breaches = buyer_monitor[buyer_monitor["limit_utilisation_pct"] > 100]
+    # Extension: quantify the exposure the watchlist action actually targets,
+    # so the recommended action carries a money impact, not just a buyer count.
+    watchlist_ids = set(watchlist["buyer_id"])
+    watchlist_out = watchlist["outstanding_inr_lakh"].sum()
+    watchlist_overdue = watchlist["overdue_inr_lakh"].sum()
+    watchlist_over90 = watchlist["over_90_inr_lakh"].sum()
+    watchlist_overdue_share = (100 * watchlist_overdue / total_overdue
+                               if total_overdue else 0)
+    watchlist_invoices = outstanding[outstanding["buyer_id"].isin(watchlist_ids)]
+    watchlist_provision = sum(
+        row.outstanding_inr_lakh * PROVISION_RATES[row.ageing_bucket]
+        for row in watchlist_invoices.itertuples())
+    watchlist_provision_share = (100 * watchlist_provision / total_provision
+                                 if total_provision else 0)
     top_risk = buyer_monitor.head(3)
     worst_country = country_summary.iloc[0]
 
@@ -299,6 +313,16 @@ assumption stated in analysis.py, not a regulatory requirement.
   ({worst_country['overdue_share_pct']:.1f}% of its outstanding). Country is a useful
   reporting cut, but the buyer table shows the action sits with specific
   buyers inside the country, not with the country as a whole.
+- Watchlist exposure (simulated): acting on the {len(watchlist)} watchlist
+  buyers targets {inr_crore(watchlist_overdue)} of overdue value,
+  {watchlist_overdue_share:.1f}% of all overdue, within
+  {inr_crore(watchlist_out)} outstanding. That includes
+  INR {watchlist_over90:,.1f} lakh over 90 days overdue and
+  INR {watchlist_provision:,.1f} lakh of the illustrative provision,
+  {watchlist_provision_share:.1f}% of the total provision. A short,
+  named watchlist therefore covers almost the whole overdue and
+  provision problem, so holds, shortened terms and escalated collection
+  on these buyers are the highest-value action on this simulated book.
 - Disputes are a payment signal, not an admin footnote. Paid invoices with a
   dispute flag settled on average
   {dispute_late.get(True, float('nan')):.0f} days after due date against
@@ -334,6 +358,11 @@ as a probability of default.
     print(f"DSO paid: {dso_paid_all:.1f} days  provision: INR {total_provision:.1f} lakh")
     print(f"Top5 outstanding share: {top5_out_share:.1f}%  "
           f"top5 overdue share: {top5_overdue_share:.1f}%  watchlist: {len(watchlist)}")
+    print(f"Watchlist exposure: overdue {inr_crore(watchlist_overdue)} "
+          f"({watchlist_overdue_share:.1f}% of overdue)  outstanding "
+          f"{inr_crore(watchlist_out)}  over90 INR {watchlist_over90:.1f} lakh  "
+          f"provision INR {watchlist_provision:.1f} lakh "
+          f"({watchlist_provision_share:.1f}% of provision)")
 
 
 if __name__ == "__main__":

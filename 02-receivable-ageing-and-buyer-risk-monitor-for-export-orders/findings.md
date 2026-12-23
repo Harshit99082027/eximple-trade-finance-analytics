@@ -41,6 +41,16 @@ assumption stated in analysis.py, not a regulatory requirement.
   (62.5% of its outstanding). Country is a useful
   reporting cut, but the buyer table shows the action sits with specific
   buyers inside the country, not with the country as a whole.
+- Watchlist exposure (simulated): acting on the 7 watchlist
+  buyers targets INR 9.21 crore of overdue value,
+  90.7% of all overdue, within
+  INR 11.42 crore outstanding. That includes
+  INR 113.2 lakh over 90 days overdue and
+  INR 65.4 lakh of the illustrative provision,
+  92.5% of the total provision. A short,
+  named watchlist therefore covers almost the whole overdue and
+  provision problem, so holds, shortened terms and escalated collection
+  on these buyers are the highest-value action on this simulated book.
 - Disputes are a payment signal, not an admin footnote. Paid invoices with a
   dispute flag settled on average
   44 days after due date against
